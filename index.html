@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chameleon Theodolite – Chromatic Jungle Puzzle</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- ==================== TOP HUD BAR ==================== -->
+    <header id="game-hud" class="hud hidden" aria-label="Game status bar">
+      <div class="hud-brand">
+        <span class="brand-crest" aria-hidden="true">◈</span>
+        <div>
+          <h1 class="hud-title">CHAMELEON THEODOLITE</h1>
+          <div class="hud-sub">
+            <span id="hud-level-name">Level 1</span>
+            <span id="hud-difficulty-badge" class="badge badge-easy">EASY</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hud-stats">
+        <div class="stat-pill">
+          <span class="stat-label">PROGRESS</span>
+          <div class="progress-wrap">
+            <div class="progress-track">
+              <div id="hud-progress-fill" class="progress-fill" style="width: 0%"></div>
+            </div>
+            <span id="hud-progress-text" class="stat-value">0 / 3</span>
+          </div>
+        </div>
+
+        <div class="stat-pill">
+          <span class="stat-label">SCORE</span>
+          <span id="hud-score" class="stat-value">0</span>
+        </div>
+
+        <div class="stat-pill timer-pill" id="hud-timer-pill">
+          <span class="stat-label">TIME</span>
+          <span id="hud-timer" class="stat-value">02:30</span>
+        </div>
+      </div>
+
+      <div class="hud-actions">
+        <button id="btn-mute" class="btn btn-icon" title="Toggle Sound" aria-label="Toggle Sound">🔊</button>
+        <button id="btn-pause" class="btn btn-secondary" title="Pause / Resume (P)">⏸ Pause</button>
+        <button id="btn-restart" class="btn btn-secondary" title="Restart Level (R)">↻ Restart</button>
+        <button id="btn-menu" class="btn btn-ghost" title="Level Select">Levels</button>
+      </div>
+    </header>
+
+    <!-- ==================== MAIN PLAY AREA ==================== -->
+    <main id="game-stage" class="game-stage hidden">
+      <div class="canvas-frame">
+        <canvas id="game-canvas" width="1000" height="620" tabindex="0" aria-label="Chameleon Theodolite game canvas"></canvas>
+
+        <!-- Level 1 Tutorial / Live Feedback Banner -->
+        <div id="tutorial-banner" class="tutorial-banner hidden" role="status">
+          <span class="tutorial-tag">GUIDE</span>
+          <span id="tutorial-text">Drag mouse or press Arrow keys to aim. Press C to match pigment, Spacebar to fire!</span>
+        </div>
+
+        <!-- Floating Status Toast inside canvas -->
+        <div id="feedback-banner" class="feedback-banner hidden" role="alert"></div>
+      </div>
+
+      <!-- ==================== RIGHT CONTROL & PIGMENT PANEL ==================== -->
+      <aside class="side-panel" aria-label="Controls and pigment panel">
+        <section class="panel-card">
+          <h2 class="panel-heading">Active Theodolite</h2>
+          <div class="station-readout">
+            <div class="station-row">
+              <span class="muted">Station</span>
+              <strong id="hud-station-name">Origin</strong>
+            </div>
+            <div class="station-row">
+              <span class="muted">Charge</span>
+              <span id="hud-station-charge" class="charge-chip charge-plus">+ POSITIVE</span>
+            </div>
+            <div class="station-row">
+              <span class="muted">Aim Angle</span>
+              <strong id="hud-aim-angle">0°</strong>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel-card">
+          <div class="panel-heading-row">
+            <h2 class="panel-heading">Laser Pigment</h2>
+            <kbd class="key-badge">C</kbd>
+          </div>
+          <div id="pigment-list" class="pigment-list"></div>
+          <button id="btn-fire-laser" class="btn btn-primary btn-fire">
+            ⚡ FIRE LASER <kbd class="key-badge key-dark">SPACE</kbd>
+          </button>
+        </section>
+
+        <section class="panel-card rules-card">
+          <h2 class="panel-heading">Chromatic Rules</h2>
+          <ul class="rules-list">
+            <li><span class="dot dot-green"></span> Match laser pigment to target node colour.</li>
+            <li><span class="dot dot-amber"></span> Connect opposite charges only (<code>+</code> ↔ <code>−</code>).</li>
+            <li><span class="dot dot-red"></span> Never put two same charges on one rail.</li>
+            <li><span class="dot dot-violet"></span> Avoid firing into active Predator Eyes!</li>
+          </ul>
+        </section>
+
+        <section class="panel-card controls-card">
+          <h2 class="panel-heading">Controls</h2>
+          <div class="controls-grid">
+            <div class="control-item"><span class="ctrl-key">Click + Drag</span><span>Aim &amp; Rotate</span></div>
+            <div class="control-item"><span class="ctrl-key">← ↑ ↓ →</span><span>Adjust Direction</span></div>
+            <div class="control-item"><span class="ctrl-key">Spacebar</span><span>Fire Laser</span></div>
+            <div class="control-item"><span class="ctrl-key">C</span><span>Change Colour</span></div>
+            <div class="control-item"><span class="ctrl-key">Click Node / Tab</span><span>Switch Station</span></div>
+            <div class="control-item"><span class="ctrl-key">R / P</span><span>Restart / Pause</span></div>
+          </div>
+        </section>
+      </aside>
+    </main>
+
+    <!-- ==================== START SCREEN OVERLAY ==================== -->
+    <section id="screen-start" class="overlay-screen">
+      <div class="modal-card hero-card">
+        <div class="hero-emblem" aria-hidden="true">
+          <span class="prism-ring"></span>
+          <span class="chameleon-eye"></span>
+        </div>
+        <p class="hero-kicker">G1292 • CHROMATIC JUNGLE EXPEDITION</p>
+        <h1 class="hero-title">CHAMELEON THEODOLITE</h1>
+        <p class="hero-desc">
+          Pilot a pigment-shift optical theodolite across treacherous jungle chasms.
+          Align chromatic laser viaducts, link opposing charges, and outmaneuver camouflaged predator eyes before time expires.
+        </p>
+
+        <div class="hero-highlights">
+          <div class="highlight-box">
+            <strong>3 Handcrafted Levels</strong>
+            <span>Easy, Medium &amp; Hard progression</span>
+          </div>
+          <div class="highlight-box">
+            <strong>Polarity &amp; Pigment</strong>
+            <span>Match colours &amp; keep <code>+</code> / <code>−</code> balanced</span>
+          </div>
+          <div class="highlight-box">
+            <strong>Manual Precision</strong>
+            <span>Mouse drag + full keyboard control</span>
+          </div>
+        </div>
+
+        <div class="hero-actions">
+          <button id="btn-start-game" class="btn btn-primary btn-lg">▶ Start Game</button>
+          <button id="btn-open-levels" class="btn btn-secondary btn-lg">🗺 Level Select</button>
+        </div>
+
+        <div class="start-controls-preview">
+          <span><strong>Drag Mouse / Arrows:</strong> Aim</span>
+          <span><strong>C:</strong> Pigment</span>
+          <span><strong>Space:</strong> Fire</span>
+          <span><strong>P:</strong> Pause</span>
+          <span><strong>R:</strong> Restart</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== LEVEL SELECT SCREEN ==================== -->
+    <section id="screen-levels" class="overlay-screen hidden">
+      <div class="modal-card levels-card">
+        <div class="modal-header">
+          <div>
+            <p class="hero-kicker">SELECT EXPEDITION SECTOR</p>
+            <h2 class="modal-title">Level Selection</h2>
+          </div>
+          <button id="btn-back-start" class="btn btn-ghost">← Back</button>
+        </div>
+
+        <div id="levels-grid" class="levels-grid"></div>
+
+        <div class="instructions-footer">
+          <h3>How to Play</h3>
+          <p>
+            Aim with <strong>Mouse Click &amp; Drag</strong> or <strong>Arrow Keys</strong>, cycle laser colour with <strong>C</strong>,
+            and press <strong>Spacebar</strong> to lock a laser bridge across the chasm.
+            Never connect two identically charged nodes (<code>+</code> to <code>+</code> or <code>−</code> to <code>−</code>) on the same rail, and never shoot an active Predator Eye!
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAUSE MODAL ==================== -->
+    <section id="modal-pause" class="overlay-screen modal-backdrop hidden">
+      <div class="modal-card compact-card">
+        <p class="hero-kicker">EXPEDITION PAUSED</p>
+        <h2 class="modal-title">Game Paused</h2>
+        <p class="modal-copy">The chromatic jungle holds its breath. Resume when ready.</p>
+        <div class="modal-actions">
+          <button id="btn-resume" class="btn btn-primary">▶ Resume (P)</button>
+          <button id="btn-pause-restart" class="btn btn-secondary">↻ Restart Level (R)</button>
+          <button id="btn-pause-levels" class="btn btn-ghost">🗺 Level Select</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== LEVEL COMPLETE MODAL ==================== -->
+    <section id="modal-win" class="overlay-screen modal-backdrop hidden">
+      <div class="modal-card compact-card win-card">
+        <p class="hero-kicker">SECTOR ENERGIZED</p>
+        <h2 class="modal-title">Level Completed!</h2>
+        <p id="win-subtitle" class="modal-copy">All chromatic viaducts stabilized.</p>
+        <div class="result-stats">
+          <div class="result-stat">
+            <span class="stat-label">LEVEL SCORE</span>
+            <strong id="win-score">0</strong>
+          </div>
+          <div class="result-stat">
+            <span class="stat-label">TIME BONUS</span>
+            <strong id="win-time-bonus">+0</strong>
+          </div>
+          <div class="result-stat">
+            <span class="stat-label">TOTAL SCORE</span>
+            <strong id="win-total-score">0</strong>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button id="btn-next-level" class="btn btn-primary">Next Level ▶</button>
+          <button id="btn-win-replay" class="btn btn-secondary">↻ Replay Level</button>
+          <button id="btn-win-levels" class="btn btn-ghost">🗺 Level Select</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== GAME OVER MODAL ==================== -->
+    <section id="modal-gameover" class="overlay-screen modal-backdrop hidden">
+      <div class="modal-card compact-card lose-card">
+        <p class="hero-kicker">SIGNAL LOST</p>
+        <h2 class="modal-title">Game Over</h2>
+        <p id="lose-reason" class="modal-copy">A camouflage predator eye intercepted your beam.</p>
+        <div class="result-stats">
+          <div class="result-stat">
+            <span class="stat-label">NODES LINKED</span>
+            <strong id="lose-progress">0 / 0</strong>
+          </div>
+          <div class="result-stat">
+            <span class="stat-label">SCORE</span>
+            <strong id="lose-score">0</strong>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button id="btn-retry" class="btn btn-primary">↻ Retry Level (R)</button>
+          <button id="btn-lose-levels" class="btn btn-ghost">🗺 Level Select</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== FINAL CONGRATULATIONS MODAL ==================== -->
+    <section id="modal-victory" class="overlay-screen modal-backdrop hidden">
+      <div class="modal-card compact-card victory-card">
+        <div class="trophy-icon" aria-hidden="true">🏆</div>
+        <p class="hero-kicker">ALL SECTORS SYNCHRONIZED</p>
+        <h2 class="modal-title">Congratulations!</h2>
+        <p class="modal-copy">
+          You mastered the Chameleon Theodolite and bridged every chasm in the chromatic jungle!
+        </p>
+        <div class="result-stats">
+          <div class="result-stat">
+            <span class="stat-label">LEVELS COMPLETED</span>
+            <strong id="victory-levels">3 / 3</strong>
+          </div>
+          <div class="result-stat">
+            <span class="stat-label">FINAL SCORE</span>
+            <strong id="victory-score">0</strong>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button id="btn-victory-replay" class="btn btn-primary">▶ Play Again</button>
+          <button id="btn-victory-levels" class="btn btn-secondary">🗺 Level Select</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="js/levels.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/renderer.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
