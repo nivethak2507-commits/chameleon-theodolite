@@ -1,0 +1,10 @@
+# Default repository ownership
+* @nivethak2507-commits
+
+# GitHub workflow configuration
+/.github/ @nivethak2507-commits
+
+# Project configuration files
+/.gitignore @nivethak2507-commits
+/.editorconfig @nivethak2507-commits
+/.gitattributes @nivethak2507-commits
