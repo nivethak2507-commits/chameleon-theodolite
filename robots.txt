@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://nivethak2507-commits.github.io/chameleon-theodolite/sitemap.xml
