@@ -1,0 +1,65 @@
+﻿name: Bug Report
+description: Report an issue found in Chameleon Theodolite
+title: "[BUG] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reporting an issue.
+        Please provide details to help us understand the problem.
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Bug Description
+      description: Clearly explain the issue.
+      placeholder: Describe what happened.
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to Reproduce
+      description: List the steps to reproduce the issue.
+      placeholder: |
+        1. Open the game.
+        2. Start a level.
+        3. Describe the issue.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: level
+    attributes:
+      label: Affected Level
+      options:
+        - Level 1
+        - Level 2
+        - Both Levels
+        - Not Applicable
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected Behavior
+      description: What should happen?
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual Behavior
+      description: What happened instead?
+    validations:
+      required: true
+
+  - type: input
+    id: browser
+    attributes:
+      label: Browser
+      placeholder: Chrome, Firefox, Edge, etc.
