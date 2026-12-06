@@ -1,0 +1,39 @@
+﻿name: Project Validation
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  validate:
+    name: Validate Project
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Check required project files
+        run: |
+          test -f index.html
+          test -f css/style.css
+          test -f js/audio.js
+          test -f js/game.js
+          test -f js/levels.js
+          test -f js/renderer.js
+
+      - name: Validate JavaScript syntax
+        run: |
+          node --check js/audio.js
+          node --check js/game.js
+          node --check js/levels.js
+          node --check js/renderer.js
