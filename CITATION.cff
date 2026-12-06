@@ -1,0 +1,17 @@
+﻿cff-version: 1.2.0
+message: "If you use this project, please cite it."
+title: "Chameleon Theodolite"
+type: software
+authors:
+  - family-names: "Nivetha"
+    given-names: "K"
+repository-code: "https://github.com/nivethak2507-commits/chameleon-theodolite"
+url: "https://nivethak2507-commits.github.io/chameleon-theodolite/"
+abstract: "A 2D HTML5 Canvas puzzle game featuring pigment-shift theodolite mechanics, laser viaduct construction, and chromatic jungle challenges."
+keywords:
+  - JavaScript
+  - HTML5 Canvas
+  - Puzzle Game
+  - 2D Game
+  - GitHub Pages
+license: "NOASSERTION"
