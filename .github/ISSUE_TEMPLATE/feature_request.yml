@@ -1,0 +1,51 @@
+﻿name: Feature Request
+description: Suggest an improvement for Chameleon Theodolite
+title: "[FEATURE] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for suggesting an improvement.
+        Please explain your idea clearly.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or Motivation
+      description: What problem would this suggestion address?
+      placeholder: Describe the reason for this request.
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed Solution
+      description: Explain your suggested improvement.
+      placeholder: Describe your idea.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: Feature Category
+      options:
+        - Gameplay
+        - User Interface
+        - Performance
+        - Accessibility
+        - Audio
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives
+      description: Describe any alternative solutions you considered.
+      placeholder: Optional additional ideas.
+      validations:
+        required: false
