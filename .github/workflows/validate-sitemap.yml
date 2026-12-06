@@ -1,0 +1,31 @@
+﻿name: Sitemap Validation
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  validate-sitemap:
+    name: Validate Sitemap
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Validate XML sitemap
+        run: |
+          python -c "import xml.etree.ElementTree as ET; ET.parse('sitemap.xml'); print('Sitemap XML is valid')"
+
+      - name: Check robots.txt sitemap reference
+        run: |
+          grep -F "sitemap.xml" robots.txt
